@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Sistem Kad Kahwin CikguKB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="logo">
+            <span class="logo-icon">💒</span>
+            <span class="logo-text">Kad Kahwin <span class="highlight">CikguKB</span> - Admin</span>
+        </div>
+        <a href="index.html" class="nav-link">← Kembali ke Laman Utama</a>
+    </header>
+
+    <!-- Admin Container -->
+    <main class="admin-container">
+        <h1 class="admin-title">Dashboard Pentadbir</h1>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalOrders">0</div>
+                <div class="stat-label">Jumlah Tempahan</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="newOrders">0</div>
+                <div class="stat-label">Tempahan Baru</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="inProgress">0</div>
+                <div class="stat-label">Dalam Proses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="completed">0</div>
+                <div class="stat-label">Selesai</div>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="orders-table">
+            <div class="table-header">
+                <h2 class="table-title">Senarai Tempahan</h2>
+                <select class="filter-select" id="statusFilter" onchange="filterOrders()">
+                    <option value="all">Semua Status</option>
+                    <option value="Baru">Baru</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Dalam Proses">Dalam Proses</option>
+                    <option value="Siap">Siap</option>
+                    <option value="Dihantar">Dihantar</option>
+                </select>
+            </div>
+
+            <div id="ordersTableContent">
+                <!-- Table content will be loaded dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Order Detail Modal -->
+    <div id="orderDetailModal" class="modal">
+        <div class="modal-content order-detail-modal">
+            <h2>📋 Detail Tempahan</h2>
+            <div id="orderDetailContent">
+                <!-- Order details will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">⚠️</div>
+            <h2>Padam Tempahan?</h2>
+            <p>Adakah anda pasti mahu memadam tempahan ini? Tindakan ini tidak boleh dibatalkan.</p>
+            <div class="modal-actions" style="justify-content: center; gap: 16px;">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Batal</button>
+                <button class="btn btn-primary" id="confirmDeleteBtn" style="background: #e74c3c;">Padam</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
